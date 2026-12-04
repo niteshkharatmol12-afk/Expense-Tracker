@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">₹</span><div><h1>Expense Tracker</h1><p>Take control of your money</p></div></div>
+    <span class="status"><span></span> Personal finance</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div><p class="eyebrow">YOUR MONEY, CLEARER</p><h2>Know where it goes.</h2><p class="subtext">Add expenses, track your spending, and keep your budget in view.</p></div>
+      <div class="date-chip" id="todayLabel"></div>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card total-card"><div class="stat-top"><span>Total expenses</span><span class="stat-icon">↗</span></div><strong id="totalAmount">₹0.00</strong><small>All recorded spending</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Transactions</span><span class="stat-icon">≡</span></div><strong id="expenseCount">0</strong><small>Expenses recorded</small></article>
+      <article class="stat-card"><div class="stat-top"><span>This month</span><span class="stat-icon">▦</span></div><strong id="monthAmount">₹0.00</strong><small>Spending this calendar month</small></article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel form-panel">
+        <div class="panel-heading"><div><p class="eyebrow">NEW ENTRY</p><h3 id="formHeading">Add an expense</h3></div><span class="plus">＋</span></div>
+        <form id="expenseForm">
+          <input type="hidden" id="expenseId">
+          <label for="title">Expense name</label>
+          <input id="title" name="title" placeholder="e.g. Grocery shopping" maxlength="120" required>
+          <div class="two-col">
+            <div><label for="amount">Amount (₹)</label><input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+            <div><label for="category">Category</label><select id="category" name="category" required><option value="">Choose category</option><option>Food</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Health</option><option>Education</option><option>Entertainment</option><option>Rent</option><option>Travel</option><option>Other</option></select></div>
+          </div>
+          <label for="expenseDate">Date</label><input id="expenseDate" name="expenseDate" type="date" required>
+          <label for="notes">Notes <span class="optional">Optional</span></label><textarea id="notes" name="notes" rows="3" maxlength="500" placeholder="Add a short note..."></textarea>
+          <div class="form-actions"><button class="btn primary" type="submit" id="saveButton">Save expense <span>→</span></button><button class="btn secondary hidden" type="button" id="cancelEdit">Cancel</button></div>
+          <p id="formMessage" class="message" role="status"></p>
+        </form>
+      </article>
+
+      <article class="panel list-panel">
+        <div class="list-heading"><div><p class="eyebrow">ACTIVITY</p><h3>Recent expenses</h3></div><span id="listCount" class="count-pill">0 items</span></div>
+        <div class="toolbar"><input id="searchInput" type="search" placeholder="Search expenses..." aria-label="Search expenses"><select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option><option>Food</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Health</option><option>Education</option><option>Entertainment</option><option>Rent</option><option>Travel</option><option>Other</option></select></div>
+        <div id="expenseList" class="expense-list"><div class="empty-state">Loading your expenses...</div></div>
+        <div id="emptyHint" class="empty-hint hidden">Try another search or add your first expense.</div>
+      </article>
+    </section>
+    <footer>Expense Tracker <span>•</span> Built with Java, Spring Boot & MySQL</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
